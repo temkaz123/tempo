@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ удирдлага</title>
+    <style>
+        body {background: #f7fafd; min-height: 100vh; display: flex; align-items: center; justify-content: center;}
+        .dashboard-container {background: #fff; border-radius: 16px; box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.17); padding: 40px 32px; width: 420px; text-align: center;}
+        .dashboard-container h2 {margin-bottom: 24px;}
+        .dashboard-container a {display: block; margin: 16px 0; color: #3366cc; font-size: 20px; text-decoration: none;}
+        .dashboard-container a:hover {text-decoration: underline;}
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <h2>Админ удирдлага</h2>
+        <a href="menu.html">Цэс удирдах</a>
+        <a href="content.html">Мэдээ удирдах</a>
+        <a href="#" onclick="logout()">Гарах</a>
+    </div>
+    <script>
+        if(localStorage.getItem('isAdmin') !== 'true') {
+            window.location.href = 'login.html';
+        }
+        function logout() {
+            localStorage.removeItem('isAdmin');
+            window.location.href = 'login.html';
+        }
+    </script>
+</body>
+</html>

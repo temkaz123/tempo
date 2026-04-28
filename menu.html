@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Цэс удирдах</title>
+    <style>
+        body {background: #f7fafd; min-height: 100vh; display: flex; align-items: center; justify-content: center;}
+        .menu-container {background: #fff; border-radius: 16px; box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.17); padding: 40px 32px; width: 520px;}
+        h2 {text-align: center; margin-bottom: 24px;}
+        input {width: 100%; padding: 10px; margin: 8px 0; border-radius: 8px; border: 1px solid #e0e0e0;}
+        button {padding: 10px 24px; border: none; border-radius: 8px; background: #2979ff; color: #fff; font-size: 16px; cursor: pointer; margin: 12px 0;}
+        table {width: 100%; border-collapse: collapse; margin-top: 24px;}
+        th, td {padding: 10px; text-align: left;}
+        th {background: #1976d2; color: #fff;}
+        td:last-child {color: #d32f2f; cursor: pointer;}
+        td:last-child:hover {text-decoration: underline;}
+    </style>
+</head>
+<body>
+    <div class="menu-container">
+        <h2>Цэс нэмэх</h2>
+        <input type="text" id="menuName" placeholder="Цэсний нэр">
+        <input type="text" id="menuLink" placeholder="Цэсний холбоос">
+        <button onclick="addMenu()">Нэмэх</button>
+        <h2>Цэсүүд</h2>
+        <table>
+            <thead>
+                <tr><th>Цэсний нэр</th><th>Холбоос</th><th>Үйлдэл</th></tr>
+            </thead>
+            <tbody id="menuTable"></tbody>
+        </table>
+    </div>
+    <script>
+        if(localStorage.getItem('isAdmin') !== 'true') {
+            window.location.href = 'login.html';
+        }
+        let menus = JSON.parse(localStorage.getItem('menus') || '[]');
+        function renderMenus() {
+            const table = document.getElementById('menuTable');
+            table.innerHTML = '';
+            menus.forEach((menu, i) => {
+                table.innerHTML += `<tr><td>${menu.name}</td><td>${menu.link}</td><td onclick="deleteMenu(${i})">Устгах</td></tr>`;
+            });
+        }
+        function addMenu() {
+            const name = document.getElementById('menuName').value.trim();
+            const link = document.getElementById('menuLink').value.trim();
+            if(name && link) {
+                menus.push({name, link});
+                localStorage.setItem('menus', JSON.stringify(menus));
+                renderMenus();
+                document.getElementById('menuName').value = '';
+                document.getElementById('menuLink').value = '';
+            }
+        }
+        function deleteMenu(i) {
+            menus.splice(i, 1);
+            localStorage.setItem('menus', JSON.stringify(menus));
+            renderMenus();
+        }
+        renderMenus();
+    </script>
+</body>
+</html>

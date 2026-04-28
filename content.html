@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мэдээ удирдах</title>
+    <style>
+        body {background: #f7fafd; min-height: 100vh; display: flex; align-items: center; justify-content: center;}
+        .content-container {background: #fff; border-radius: 16px; box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.17); padding: 40px 32px; width: 600px;}
+        h2 {text-align: center; margin-bottom: 24px;}
+        input, textarea {width: 100%; padding: 10px; margin: 8px 0; border-radius: 8px; border: 1px solid #e0e0e0;}
+        button {padding: 10px 24px; border: none; border-radius: 8px; background: #2979ff; color: #fff; font-size: 16px; cursor: pointer; margin: 12px 0;}
+        table {width: 100%; border-collapse: collapse; margin-top: 24px;}
+        th, td {padding: 10px; text-align: left;}
+        th {background: #1976d2; color: #fff;}
+        td:last-child {color: #d32f2f; cursor: pointer;}
+        td:last-child:hover {text-decoration: underline;}
+    </style>
+</head>
+<body>
+    <div class="content-container">
+        <h2>Мэдээ нэмэх</h2>
+        <input type="text" id="title" placeholder="Гарчиг">
+        <textarea id="desc" placeholder="Тайлбар"></textarea>
+        <button onclick="addContent()">Нэмэх</button>
+        <h2>Мэдээнүүд</h2>
+        <table>
+            <thead>
+                <tr><th>Гарчиг</th><th>Тайлбар</th><th>Үйлдэл</th></tr>
+            </thead>
+            <tbody id="contentTable"></tbody>
+        </table>
+    </div>
+    <script>
+        if(localStorage.getItem('isAdmin') !== 'true') {
+            window.location.href = 'login.html';
+        }
+        let contents = JSON.parse(localStorage.getItem('contents') || '[]');
+        function renderContents() {
+            const table = document.getElementById('contentTable');
+            table.innerHTML = '';
+            contents.forEach((c, i) => {
+                table.innerHTML += `<tr><td>${c.title}</td><td>${c.desc}</td><td onclick="deleteContent(${i})">Устгах</td></tr>`;
+            });
+        }
+        function addContent() {
+            const title = document.getElementById('title').value.trim();
+            const desc = document.getElementById('desc').value.trim();
+            if(title && desc) {
+                contents.push({title, desc});
+                localStorage.setItem('contents', JSON.stringify(contents));
+                renderContents();
+                document.getElementById('title').value = '';
+                document.getElementById('desc').value = '';
+            }
+        }
+        function deleteContent(i) {
+            contents.splice(i, 1);
+            localStorage.setItem('contents', JSON.stringify(contents));
+            renderContents();
+        }
+        renderContents();
+    </script>
+</body>
+</html>
